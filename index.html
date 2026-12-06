@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danke für alles!</title>
+
+<style>
+:root{
+    --bmw-blue:#0066B1;
+    --dark:#0f172a;
+    --dark-card:#1e293b;
+    --light:#f8fafc;
+    --gray:#94a3b8;
+    --success:#22c55e;
+    --danger:#ef4444;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg,#08111f,#10253f,#0b1628);
+    color:white;
+    line-height:1.6;
+}
+
+.container{
+    width:min(1200px,90%);
+    margin:auto;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:900px;
+    height:900px;
+    background:radial-gradient(circle,var(--bmw-blue) 0%, transparent 70%);
+    opacity:.15;
+    top:-350px;
+    right:-250px;
+}
+
+.hero::after{
+    content:"🔋";
+    position:absolute;
+    font-size:20rem;
+    opacity:.03;
+    bottom:-80px;
+    left:5%;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:15px;
+}
+
+.hero .subtitle{
+    font-size:1.4rem;
+    color:#cbd5e1;
+    max-width:800px;
+    margin:auto;
+}
+
+.badge{
+    display:inline-block;
+    background:rgba(0,102,177,.2);
+    border:1px solid rgba(0,102,177,.5);
+    padding:10px 20px;
+    border-radius:999px;
+    margin-bottom:25px;
+}
+
+section{
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:2.4rem;
+}
+
+.timeline{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    padding:30px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    color:#7dd3fc;
+    margin-bottom:15px;
+}
+
+.card-icon{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.message{
+    background:rgba(255,255,255,.05);
+    border-left:4px solid var(--bmw-blue);
+    padding:40px;
+    border-radius:15px;
+    max-width:900px;
+    margin:auto;
+    font-size:1.15rem;
+}
+
+.apps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.app-card{
+    background:var(--dark-card);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.app-name{
+    font-size:2rem;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.status{
+    color:var(--success);
+}
+
+.gift-box{
+    text-align:center;
+    background:rgba(255,255,255,.05);
+    border-radius:20px;
+    padding:50px;
+}
+
+.gift-image{
+    width:300px;
+    max-width:100%;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.status-table{
+    max-width:900px;
+    margin:auto;
+    background:rgba(255,255,255,.05);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.status-row{
+    display:flex;
+    justify-content:space-between;
+    padding:18px 25px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.status-row:last-child{
+    border:none;
+}
+
+.green{
+    color:var(--success);
+    font-weight:bold;
+}
+
+.red{
+    color:var(--danger);
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--gray);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.6rem;
+}
+
+.section-title{
+    font-size:2rem;
+}
+
+.hero .subtitle{
+    font-size:1.1rem;
+}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <div class="hero-content container">
+        <div class="badge">
+            BMW • BCCC • Battery Cell Competence Center
+        </div>
+
+        <h1>Danke, Max!</h1>
+
+        <p class="subtitle">
+            Vom Testing der Midi-Zellen bis zur Weiterentwicklung von BITS.
+            Du hast nicht nur Projekte begleitet, sondern Spuren hinterlassen,
+            die unseren Arbeitsalltag noch lange prägen werden.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <h2 class="section-title">Deine Reise im BCCC</h2>
+
+        <div class="timeline">
+
+            <div class="card">
+                <div class="card-icon">🔋</div>
+                <h3>Midi-Zellen</h3>
+                <p>
+                    Experte für Multilayer Pouch Cells und
+                    wichtiger Ansprechpartner im Batteriezelltesting.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3>BITS</h3>
+                <p>
+                    Mitgestalter einer Plattform, die
+                    unsere Prozesse digital unterstützt
+                    und vereinfacht.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>CPLAN</h3>
+                <p>
+                    Planung, Struktur und Transparenz.
+                    Eine Anwendung, die Teil des täglichen
+                    Arbeitsalltags geworden ist.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <h3>VSTATUS</h3>
+                <p>
+                    Statusübersichten auf einen Blick.
+                    Ein weiteres Projekt, das ohne deinen
+                    Beitrag nicht dasselbe wäre.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <h2 class="section-title">Ein persönliches Dankeschön</h2>
+
+        <div class="message">
+
+            <p>
+                Lieber Max,
+                <br><br>
+
+                jedes Team lebt von Menschen, die Verantwortung übernehmen,
+                Herausforderungen anpacken und dabei andere mitziehen.
+                Für uns warst du genau so jemand.
+                <br><br>
+
+                Ob im Batteriezelltesting, bei den Midi-Zellen,
+                bei der Weiterentwicklung von BITS oder als treibende Kraft
+                hinter CPLAN und VSTATUS:
+                Du hast unser Team fachlich und menschlich bereichert.
+                <br><br>
+
+                Vielen Dank für deinen Einsatz, deine Ideen,
+                deine Geduld und die vielen gemeinsamen Erfolge.
+                <br><br>
+
+                Für deinen nächsten Abschnitt wünschen wir dir
+                Gesundheit, Erfolg, spannende Herausforderungen
+                und natürlich jede Menge Freude.
+                <br><br>
+
+                Dein BCCC-Team ❤️
+
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <h2 class="section-title">Dein digitales Vermächtnis</h2>
+
+        <div class="apps">
+
+            <div class="app-card">
+                <div class="app-name">BITS</div>
+                <div class="status">● Operational</div>
+            </div>
+
+            <div class="app-card">
+                <div class="app-name">CPLAN</div>
+                <div class="status">● Running</div>
+            </div>
+
+            <div class="app-card">
+                <div class="app-name">VSTATUS</div>
+                <div class="status">● Running</div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <h2 class="section-title">Unser Geschenk für Dich</h2>
+
+        <div class="gift-box">
+
+            <!-- Hier eigenes Bild einfügen -->
+            <img src="gutschein.jpg"
+                 alt="Gutschein"
+                 class="gift-image">
+
+            <h3>🎁 Ein kleines Dankeschön</h3>
+
+            <p style="margin-top:15px;">
+                Als Erinnerung an die gemeinsame Zeit
+                und als Begleiter für viele neue Abenteuer.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <h2 class="section-title">Systemstatus</h2>
+
+        <div class="status-table">
+
+            <div class="status-row">
+                <span>Midi Testing</span>
+                <span class="green">✅ STABLE</span>
+            </div>
+
+            <div class="status-row">
+                <span>BITS</span>
+                <span class="green">✅ OPERATIONAL</span>
+            </div>
+
+            <div class="status-row">
+                <span>CPLAN</span>
+                <span class="green">✅ RUNNING</span>
+            </div>
+
+            <div class="status-row">
+                <span>VSTATUS</span>
+                <span class="green">✅ RUNNING</span>
+            </div>
+
+            <div class="status-row">
+                <span>Kollege im BCCC</span>
+                <span class="red">❌ MIGRATED</span>
+            </div>
+
+            <div class="status-row">
+                <span>Erinnerungen</span>
+                <span class="green">✅ PERMANENT</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    Danke für alles, Max.<br>
+    BCCC • Battery Cell Competence Center • BMW
+</footer>
+
+</body>
+</html>
