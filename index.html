@@ -230,6 +230,24 @@ footer{
 </head>
 
 <body>
+    <script>
+        const validToken = "9c7b4d8e-51af-4d32-b7c1-8a6e92d4f351";
+        const params = new URLSearchParams(window.location.search);
+        const access = params.get("access");
+
+        if (access !== validToken) {
+            document.body.innerHTML = `
+                <div style="
+                font-family:Arial;
+                text-align:center;
+                margin-top:100px;
+                ">
+                <h1>Zugriff verweigert</h1>
+                <p>Bitte NFC-Tag verwenden.</p>
+                </div>
+            `;
+        }
+</script>
 
 <section class="hero">
     <div class="hero-content container">
