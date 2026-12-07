@@ -128,6 +128,18 @@ footer{
     opacity:0.95;
 }
 
+.quote a{
+    color:#7dd3fc;
+    text-decoration:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.quote a:hover{
+    color:white;
+    text-shadow:0 0 15px #7dd3fc;
+}
+
 section{
     padding:90px 0;
 }
@@ -317,7 +329,9 @@ footer{
 
 			<div class="quote">
 				<br>
+				<a href="#" id="playAudio">
 				"Omnia pro campo testandi!"
+				</a>
 			</div>
 
 		</div>
@@ -449,5 +463,25 @@ footer{
     BCCC • Battery Cell Competence Center • BMW
 </footer>
 </div>
+<audio id="jannisAudio">
+    <source src="Omnia_pro_Campo_Testandi.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.getElementById('playAudio').addEventListener('click', function(e) {
+
+    e.preventDefault();
+
+    const audio = document.getElementById('jannisAudio');
+
+    if(audio.paused){
+        audio.play();
+    } else {
+        audio.pause();
+    }
+
+});
+</script>
+	
 </body>
 </html>
