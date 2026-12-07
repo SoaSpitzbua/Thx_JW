@@ -27,6 +27,7 @@ body{
     background: linear-gradient(135deg,#08111f,#10253f,#0b1628);
     color:white;
     line-height:1.6;
+    position:relative;
 }
 
 .container{
@@ -55,13 +56,31 @@ body{
     right:-250px;
 }
 
-.hero::after{
+body::before{
     content:"🔋";
-    position:absolute;
-    font-size:20rem;
-    opacity:.03;
-    bottom:-80px;
-    left:5%;
+
+    position:fixed;
+
+    left:50%;
+    top:45%;
+
+    transform:translate(-50%, -50%);
+
+    font-size:35rem;
+
+    opacity:0.04;
+
+    pointer-events:none;
+
+    z-index:0;
+}
+
+.hero-content,
+.container,
+section,
+footer{
+    position:relative;
+    z-index:1;
 }
 
 .hero-content{
@@ -88,6 +107,25 @@ body{
     padding:10px 20px;
     border-radius:999px;
     margin-bottom:25px;
+}
+
+.hero-header{
+    margin-bottom:35px;
+}
+
+.hero-header h2{
+    font-size:2.8rem;
+    font-weight:700;
+    line-height:1.1;
+    color:white;
+}
+
+.hero-header .quote{
+    margin-top:15px;
+    font-size:1.3rem;
+    font-style:italic;
+    color:#7dd3fc;
+    opacity:0.95;
 }
 
 section{
@@ -214,6 +252,14 @@ footer{
 
 @media(max-width:768px){
 
+.hero-header h2{
+    font-size:2rem;
+}
+
+.hero-header .quote{
+    font-size:1rem;
+}
+
 .hero h1{
     font-size:2.6rem;
 }
@@ -230,6 +276,7 @@ footer{
 </head>
 
 <body>
+	<!-- Seite nur mit diesem Zusatz im Link verwendbar-->
     <script>
     document.addEventListener("DOMContentLoaded", function () {
 
@@ -237,6 +284,7 @@ footer{
 
     const params = new URLSearchParams(window.location.search);
     const access = params.get("access");
+	<!--const access = "9c7b4d8e-51af-4d32-b7c1-8a6e92d4f351";-->
 
     const content = document.getElementById("content");
     const denied = document.getElementById("access-denied");
@@ -260,16 +308,25 @@ footer{
 
 <section class="hero">
     <div class="hero-content container">
-        <div class="badge">
-            BMW • BCCC • Battery Cell Competence Center
-        </div>
+        <div class="hero-header">
+
+			<h2>
+				BMW - BCCC<br>
+				M-Testfeld
+			</h2>
+
+			<div class="quote">
+				<br>
+				"Omnia pro campo testandi!"
+			</div>
+
+		</div>
 
         <h1>Danke, Jannis!</h1>
 
         <p class="subtitle">
-            Vom Testing der Midi-Zellen bis zur Weiterentwicklung von BITS.
-            Du hast nicht nur Projekte begleitet, sondern Spuren hinterlassen,
-            die unseren Arbeitsalltag noch lange prägen werden.
+			Vom Leiten des M-Testfelds, über die Entwicklung von CPLAN/VSTATUS bis hin zur Programmierung der UIT Logik!
+            Du hast nicht nur Testfelder & Projekte geleitet, sondern Spuren hinterlassen, die unseren Arbeitsalltag noch lange prägen werden.
         </p>
     </div>
 </section>
@@ -277,50 +334,48 @@ footer{
 <section>
     <div class="container">
 
-        <h2 class="section-title">Deine Reise im BCCC</h2>
+        <h2 class="section-title">Dein digitales Vermächtnis</h2>
 
-        <div class="timeline">
+        <div class="apps">
 
-            <div class="card">
-                <div class="card-icon">🔋</div>
-                <h3>Midi-Zellen</h3>
-                <p>
-                    Experte für Multilayer Pouch Cells und
-                    wichtiger Ansprechpartner im Batteriezelltesting.
-                </p>
-            </div>
+			<div class="app-card">
+			<div class="app-name">MTF</div>
+			<div class="status">● Running</div>
+			</div>
 
-            <div class="card">
-                <div class="card-icon">💻</div>
-                <h3>BITS</h3>
-                <p>
-                    Mitgestalter einer Plattform, die
-                    unsere Prozesse digital unterstützt
-                    und vereinfacht.
-                </p>
-            </div>
+			<div class="app-card">
+			<div class="app-name">CPLAN / VSTATUS</div>
+			<div class="status">● Running</div>
+			</div>
 
-            <div class="card">
-                <div class="card-icon">📅</div>
-                <h3>CPLAN</h3>
-                <p>
-                    Planung, Struktur und Transparenz.
-                    Eine Anwendung, die Teil des täglichen
-                    Arbeitsalltags geworden ist.
-                </p>
-            </div>
+			<div class="app-card">
+			<div class="app-name">UIT Logic</div>
+			<div class="status">● Running</div>
+			</div>
 
-            <div class="card">
-                <div class="card-icon">📈</div>
-                <h3>VSTATUS</h3>
-                <p>
-                    Statusübersichten auf einen Blick.
-                    Ein weiteres Projekt, das ohne deinen
-                    Beitrag nicht dasselbe wäre.
-                </p>
-            </div>
+		</div>
 
-        </div>
+		<div class="apps" style="margin-top:25px;">
+
+			<div class="app-card">
+			<div class="app-name">M05 Personality</div>
+			<div class="status">● Legend</div>
+			</div>
+
+			<div class="app-card">
+			<div class="app-name">Memory</div>
+			<div class="status">● Permanent</div>
+			</div>
+
+			<div class="app-card">
+			<div class="app-name">BCCC Colleague</div>
+			<div class="status" style="color:#ef4444;">
+				● Missing ☹️
+			</div>
+			</div>
+
+		</div>
+
     </div>
 </section>
 
@@ -334,57 +389,31 @@ footer{
             <p>
                 Lieber Jannis,
                 <br><br>
-
-                jedes Team lebt von Menschen, die Verantwortung übernehmen,
+				Die Arbeit mit dir die letzten Jahre ware für uns alle unvergesslich!
+				Dein Wissensdurst, deine Motivation und deine Art sind ansteckend und es war immer eine Freude mit dir gemeinsam Themen anzugehen.
+				<br><br>
+				Jedes Team lebt von Menschen, die Verantwortung übernehmen,
                 Herausforderungen anpacken und dabei andere mitziehen.
                 Für uns warst du genau so jemand.
                 <br><br>
-
-                Ob im Batteriezelltesting, bei den Midi-Zellen,
-                bei der Weiterentwicklung von BITS oder als treibende Kraft
-                hinter CPLAN und VSTATUS:
-                Du hast unser Team fachlich und menschlich bereichert.
+				Genauso brauchte es im M05 auch jemanden der sich voller Begeisterung für das Kaisern, 
+				das Schafkopfen und natürlich für's Giesinger einsetzt. <br>
+				Ebenso wusstest du mit deiner legendären Testfeld-Hymne, 
+				wie du deine Kollegen und vor allem das beste Testfeld der Welt motivieren kannst. 😁
+				<br><br>
+                Vielen Dank für deinen Einsatz, deine Geduld, die unzähligen Diskussionen, 
+				die gemeinsamen Erfolge und die vielen Momente, die unseren Arbeitsalltag bereichert haben!
                 <br><br>
-
-                Vielen Dank für deinen Einsatz, deine Ideen,
-                deine Geduld und die vielen gemeinsamen Erfolge.
-                <br><br>
-
                 Für deinen nächsten Abschnitt wünschen wir dir
                 Gesundheit, Erfolg, spannende Herausforderungen
                 und natürlich jede Menge Freude.
                 <br><br>
+				Wir werden dich im BCCC und natürlich vor allem im M05 vermissen!
+				<br><br>
 
                 Dein BCCC-Team ❤️
 
             </p>
-
-        </div>
-
-    </div>
-</section>
-
-<section>
-    <div class="container">
-
-        <h2 class="section-title">Dein digitales Vermächtnis</h2>
-
-        <div class="apps">
-
-            <div class="app-card">
-                <div class="app-name">BITS</div>
-                <div class="status">● Operational</div>
-            </div>
-
-            <div class="app-card">
-                <div class="app-name">CPLAN</div>
-                <div class="status">● Running</div>
-            </div>
-
-            <div class="app-card">
-                <div class="app-name">VSTATUS</div>
-                <div class="status">● Running</div>
-            </div>
 
         </div>
 
@@ -409,48 +438,6 @@ footer{
                 Als Erinnerung an die gemeinsame Zeit
                 und als Begleiter für viele neue Abenteuer.
             </p>
-
-        </div>
-
-    </div>
-</section>
-
-<section>
-    <div class="container">
-
-        <h2 class="section-title">Systemstatus</h2>
-
-        <div class="status-table">
-
-            <div class="status-row">
-                <span>Midi Testing</span>
-                <span class="green">✅ STABLE</span>
-            </div>
-
-            <div class="status-row">
-                <span>BITS</span>
-                <span class="green">✅ OPERATIONAL</span>
-            </div>
-
-            <div class="status-row">
-                <span>CPLAN</span>
-                <span class="green">✅ RUNNING</span>
-            </div>
-
-            <div class="status-row">
-                <span>VSTATUS</span>
-                <span class="green">✅ RUNNING</span>
-            </div>
-
-            <div class="status-row">
-                <span>Kollege im BCCC</span>
-                <span class="red">❌ MIGRATED</span>
-            </div>
-
-            <div class="status-row">
-                <span>Erinnerungen</span>
-                <span class="green">✅ PERMANENT</span>
-            </div>
 
         </div>
 
